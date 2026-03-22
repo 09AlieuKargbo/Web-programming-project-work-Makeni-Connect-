@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makeni Connect — Civic Engagement Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       CSS VARIABLES & RESET
+    =========================== */
+    :root {
+      --green: #1B7A4E;
+      --green-dark: #145e3c;
+      --green-light: #25a46a;
+      --green-pale: #e8f5ee;
+      --amber: #F5A623;
+      --amber-dark: #d4881a;
+      --amber-light: #fcd470;
+      --red: #D0021B;
+      --white: #FAFAF8;
+      --offwhite: #F2F0EB;
+      --ink: #1a1a18;
+      --ink-mid: #3d3d38;
+      --ink-soft: #6b6b63;
+      --ink-faint: #b0b0a5;
+      --border: #ddddd5;
+      --shadow-sm: 0 2px 8px rgba(27,122,78,0.10);
+      --shadow-md: 0 8px 32px rgba(27,122,78,0.14);
+      --shadow-lg: 0 24px 64px rgba(27,122,78,0.18);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    /* ===========================
+       UTILITY
+    =========================== */
+    .container { width: min(1140px, 92vw); margin: 0 auto; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-pale); color: var(--green);
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 99px;
+      border: 1px solid rgba(27,122,78,0.2);
+    }
+    .tag::before { content: '●'; font-size: 7px; }
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15; color: var(--ink);
+    }
+    .section-subtitle {
+      font-size: 1.1rem; color: var(--ink-soft);
+      max-width: 540px; line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 99px;
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.02em; transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--green); color: #fff;
+      box-shadow: 0 4px 20px rgba(27,122,78,0.3);
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(27,122,78,0.4); }
+    .btn-amber {
+      background: var(--amber); color: var(--ink);
+      box-shadow: 0 4px 20px rgba(245,166,35,0.3);
+    }
+    .btn-amber:hover { background: var(--amber-dark); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+    .btn-white {
+      background: #fff; color: var(--green);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .btn-white:hover { background: var(--offwhite); transform: translateY(-2px); }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(250,250,248,0.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar .container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px; background: var(--green);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .nav-logo-text {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .nav-logo-text span { color: var(--green); }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500; color: var(--ink-soft);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: transparent; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--ink); border-radius: 2px; transition: var(--transition);
+    }
+
+    /* ===========================
+       HERO
+    =========================== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0e4f33 0%, #1B7A4E 50%, #1e8f59 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(245,166,35,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(255,255,255,0.05) 0%, transparent 40%);
+    }
+    .hero-circles {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-circle {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-circle-1 { width: 600px; height: 600px; right: -200px; top: -200px; }
+    .hero-circle-2 { width: 400px; height: 400px; right: -50px; top: -50px; }
+    .hero-circle-3 { width: 300px; height: 300px; left: -100px; bottom: 50px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .hero-content { color: #fff; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); color: var(--amber-light);
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 24px;
+    }
+    .hero-tag::before { content: '●'; font-size: 7px; }
+    .hero-title {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--amber-light); display: block; }
+    .hero-description {
+      font-size: 1.05rem; color: rgba(255,255,255,0.82);
+      line-height: 1.75; margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px; padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero-stat-value {
+      font-family: 'Sora', sans-serif; font-weight: 800;
+      font-size: 2rem; color: var(--amber-light); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 4px;
+    }
+    /* Phone Mockup */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .phone-mockup {
+      width: 280px; position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    .phone-frame {
+      background: #111; border-radius: 40px;
+      padding: 14px; box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+      position: relative;
+    }
+    .phone-screen {
+      background: var(--white); border-radius: 28px; overflow: hidden;
+      height: 500px; position: relative;
+    }
+    .phone-notch {
+      height: 28px; background: #111;
+      border-radius: 0 0 16px 16px;
+      width: 110px; margin: 0 auto;
+      position: relative; z-index: 2;
+    }
+    .phone-ui {
+      padding: 0 16px 20px;
+      height: calc(100% - 28px); overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .phone-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0 16px;
+    }
+    .phone-logo {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px;
+      color: var(--green);
+    }
+    .phone-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green-pale); border: 2px solid var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+    }
+    .phone-card {
+      background: var(--green); border-radius: 16px;
+      padding: 16px; color: #fff; margin-bottom: 14px;
+    }
+    .phone-card-label { font-size: 10px; opacity: 0.75; font-weight: 500; }
+    .phone-card-value { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 22px; }
+    .phone-card-sub { font-size: 10px; opacity: 0.75; margin-top: 2px; }
+    .phone-card-row { display: flex; align-items: center; justify-content: space-between; }
+    .phone-card-badge {
+      background: rgba(255,255,255,0.2); font-size: 10px; font-weight: 600;
+      padding: 3px 8px; border-radius: 99px;
+    }
+    .phone-section-title {
+      font-size: 11px; font-weight: 600; color: var(--ink-soft);
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .phone-issue {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; background: var(--offwhite);
+      border-radius: 10px; margin-bottom: 8px;
+    }
+    .phone-issue-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .phone-issue-info { flex: 1; }
+    .phone-issue-name { font-size: 11px; font-weight: 600; }
+    .phone-issue-ward { font-size: 10px; color: var(--ink-soft); }
+    .phone-issue-status {
+      font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 99px;
+    }
+    .status-open { background: #fef3e2; color: #d4881a; }
+    .status-progress { background: #dbeafe; color: #1d4ed8; }
+    .status-resolved { background: var(--green-pale); color: var(--green); }
+
+    /* ===========================
+       HOW IT WORKS
+    =========================== */
+    .how-it-works { background: var(--offwhite); }
+    .how-header { text-align: center; margin-bottom: 64px; }
+    .how-header .section-subtitle { margin: 16px auto 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .step-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 32px 24px; position: relative;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .step-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--green); }
+    .step-number {
+      position: absolute; top: -16px; left: 24px;
+      width: 32px; height: 32px; background: var(--green);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Sora', sans-serif; font-weight: 800; font-size: 13px; color: #fff;
+    }
+    .step-icon {
+      font-size: 36px; margin-bottom: 16px; margin-top: 8px;
+      display: block;
+    }
+    .step-title {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: 1.05rem; margin-bottom: 10px;
+    }
+    .step-desc { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.65; }
+
+    /* ===========================
+       FEATURES
+    =========================== */
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .features-list { display: flex; flex-direction: column; gap: 20px; }
+    .feature-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; border-radius: var(--radius);
+      border: 1px solid transparent; transition: var(--transition);
+      cursor: pointer;
+    }
+    .feature-item:hover, .feature-item.active {
+      background: var(--green-pale); border-color: rgba(27,122,78,0.2);
+    }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--green); display: flex; align-items: center;
+      justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .feature-text h3 {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .feature-text p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.6; }
+    .features-visual {
+      position: relative; height: 520px; display: flex; align-items: center; justify-content: center;
+    }
+    .dashboard-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border); width: 100%;
+    }
+    .dashboard-title {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem;
+      margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .dash-badge {
+      background: var(--green-pale); color: var(--green);
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+    }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .metric-card {
+      background: var(--offwhite); border-radius: 10px;
+      padding: 16px 14px; text-align: center;
+    }
+    .metric-value {
+      font-family: 'Sora', sans-serif; font-weight: 800;
+      font-size: 1.6rem; color: var(--green); line-height: 1;
+    }
+    .metric-label { font-size: 10px; color: var(--ink-soft); margin-top: 4px; font-weight: 500; }
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; }
+    .bar-label { font-size: 11px; color: var(--ink-soft); width: 60px; text-align: right; flex-shrink: 0; }
+    .bar-track {
+      flex: 1; height: 10px; background: var(--offwhite);
+      border-radius: 99px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--green); }
+    .bar-pct { font-size: 11px; font-weight: 600; color: var(--ink-mid); width: 36px; }
+
+    /* ===========================
+       ISSUE CATEGORIES
+    =========================== */
+    .categories { background: var(--ink); color: var(--white); }
+    .categories .section-title { color: var(--white); }
+    .categories .section-subtitle { color: rgba(255,255,255,0.6); }
+    .cat-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; gap: 24px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card {
+      background: rgba(255,255,255,0.05); border-radius: var(--radius-lg);
+      padding: 28px 22px; border: 1px solid rgba(255,255,255,0.08);
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green);
+    }
+    .cat-card:nth-child(2)::before { background: var(--amber); }
+    .cat-card:nth-child(3)::before { background: #4ea8de; }
+    .cat-card:nth-child(4)::before { background: #e06c75; }
+    .cat-card:hover {
+      background: rgba(255,255,255,0.08); transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.15);
+    }
+    .cat-icon { font-size: 40px; margin-bottom: 16px; display: block; }
+    .cat-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+    .cat-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 16px; }
+    .cat-count {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: rgba(255,255,255,0.4); font-weight: 500;
+    }
+    .cat-count span { font-family: 'Sora', sans-serif; font-weight: 700; color: rgba(255,255,255,0.8); }
+
+    /* ===========================
+       REPORT WIZARD
+    =========================== */
+    .report-section { background: var(--green-pale); }
+    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .report-form-wrapper {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg); padding: 36px;
+      border: 1px solid var(--border);
+    }
+    .wizard-steps {
+      display: flex; align-items: center; gap: 0; margin-bottom: 32px;
+    }
+    .wizard-step {
+      display: flex; align-items: center; gap: 8px; flex: 1;
+    }
+    .wizard-step-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 13px;
+      flex-shrink: 0; transition: var(--transition);
+      border: 2px solid var(--border); color: var(--ink-faint); background: var(--white);
+    }
+    .wizard-step.active .wizard-step-circle { background: var(--green); color: #fff; border-color: var(--green); }
+    .wizard-step.done .wizard-step-circle { background: var(--green); color: #fff; border-color: var(--green); }
+    .wizard-step-label { font-size: 11px; font-weight: 600; color: var(--ink-faint); white-space: nowrap; }
+    .wizard-step.active .wizard-step-label { color: var(--green); }
+    .wizard-connector { flex: 1; height: 2px; background: var(--border); margin: 0 6px; }
+    .wizard-connector.done { background: var(--green); }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+    .step-heading {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+    .step-subheading { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 24px; }
+    .cat-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .cat-option {
+      padding: 16px; border-radius: 10px;
+      border: 2px solid var(--border); cursor: pointer;
+      transition: var(--transition); text-align: center;
+    }
+    .cat-option:hover { border-color: var(--green); background: var(--green-pale); }
+    .cat-option.selected { border-color: var(--green); background: var(--green-pale); }
+    .cat-option .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+    .cat-option .name { font-size: 0.85rem; font-weight: 600; }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block; font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 7px; color: var(--ink-mid);
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 12px 14px; border-radius: 8px;
+      border: 1.5px solid var(--border); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--ink); background: var(--white);
+      transition: var(--transition); outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--green); box-shadow: 0 0 0 3px rgba(27,122,78,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 90px; }
+    .upload-area {
+      border: 2px dashed var(--border); border-radius: 10px;
+      padding: 28px; text-align: center; cursor: pointer;
+      transition: var(--transition);
+    }
+    .upload-area:hover { border-color: var(--green); background: var(--green-pale); }
+    .upload-area .upload-icon { font-size: 36px; display: block; margin-bottom: 10px; }
+    .upload-area p { font-size: 0.85rem; color: var(--ink-soft); }
+    .upload-area span { color: var(--green); font-weight: 600; }
+    .location-display {
+      background: var(--offwhite); border-radius: 10px; padding: 16px;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .location-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; flex-shrink: 0; }
+    .location-text { font-size: 0.85rem; }
+    .location-text strong { display: block; font-weight: 600; }
+    .location-text span { color: var(--ink-soft); font-size: 0.8rem; }
+    .summary-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    .summary-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+    .summary-table td { padding: 10px 0; font-size: 0.88rem; }
+    .summary-table td:first-child { color: var(--ink-soft); width: 40%; }
+    .summary-table td:last-child { font-weight: 600; }
+    .wizard-nav { display: flex; gap: 10px; justify-content: space-between; }
+    .wizard-nav button { flex: 1; }
+    .success-screen { text-align: center; padding: 20px 0; }
+    .success-icon { font-size: 56px; display: block; margin-bottom: 16px; }
+    .success-title { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.4rem; margin-bottom: 8px; }
+    .success-desc { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 20px; }
+    .tracking-box {
+      background: var(--green-pale); border-radius: 10px;
+      border: 1px solid rgba(27,122,78,0.2);
+      padding: 16px; margin-bottom: 20px;
+    }
+    .tracking-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 4px; }
+    .tracking-number { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--ink); }
+
+    /* ===========================
+       PILOT RESULTS
+    =========================== */
+    .results { background: var(--offwhite); }
+    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 52px; }
+    .result-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 28px 24px; border: 1px solid var(--border);
+      text-align: center; transition: var(--transition);
+    }
+    .result-card:hover { box-shadow: var(--shadow-md); border-color: var(--green); transform: translateY(-3px); }
+    .result-value {
+      font-family: 'Sora', sans-serif; font-weight: 800;
+      font-size: 2.4rem; color: var(--green); line-height: 1;
+    }
+    .result-unit { font-size: 1.1rem; color: var(--green); }
+    .result-label { font-size: 0.85rem; color: var(--ink-soft); margin-top: 8px; line-height: 1.4; }
+    .result-card.highlight-amber .result-value { color: var(--amber-dark); }
+    .wards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .ward-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 22px 18px; border: 1px solid var(--border);
+      border-top: 3px solid var(--green); transition: var(--transition);
+    }
+    .ward-card:hover { box-shadow: var(--shadow-md); }
+    .ward-number { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--green); }
+    .ward-name { font-size: 0.8rem; color: var(--ink-soft); margin-top: 2px; margin-bottom: 14px; }
+    .ward-progress { margin-bottom: 8px; }
+    .ward-progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--ink-soft); margin-bottom: 5px;
+    }
+    .ward-bar { height: 6px; background: var(--offwhite); border-radius: 99px; overflow: hidden; }
+    .ward-bar-fill { height: 100%; border-radius: 99px; background: var(--green); }
+
+    /* ===========================
+       TECH STACK
+    =========================== */
+    .stack { background: var(--white); }
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 16px; margin-top: 48px;
+    }
+    .stack-card {
+      background: var(--offwhite); border-radius: var(--radius);
+      padding: 22px 16px; text-align: center; border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .stack-card:hover { background: var(--green-pale); border-color: var(--green); transform: translateY(-3px); }
+    .stack-icon { font-size: 28px; display: block; margin-bottom: 10px; }
+    .stack-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+    .stack-role { font-size: 0.75rem; color: var(--ink-soft); }
+
+    /* ===========================
+       CTA SECTION
+    =========================== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      color: #fff; text-align: center; padding: 96px 0;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(245,166,35,0.15) 0%, transparent 60%);
+    }
+    .cta-title {
+      font-family: 'Sora', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 16px;
+    }
+    .cta-desc { font-size: 1.05rem; color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+    .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .lang-toggle {
+      display: flex; gap: 10px; justify-content: center;
+      margin-top: 32px; flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 20px; border-radius: 99px; font-size: 0.85rem; font-weight: 600;
+      transition: var(--transition); cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.65);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 52px;
+    }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin: 14px 0 20px; max-width: 280px; }
+    .footer-links-title {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: 0.85rem; color: #fff; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--green-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.82rem; }
+    .footer-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.05); border-radius: 99px;
+      padding: 6px 14px; font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-badge .dot { width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; }
+
+    /* ===========================
+       TOAST / NOTIFICATION
+    =========================== */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--ink); color: #fff;
+      padding: 14px 20px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      z-index: 1000; display: flex; align-items: center; gap: 10px;
+      transform: translateX(200%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .toast.show { transform: translateX(0); }
+    .toast .toast-icon { font-size: 18px; }
+
+    /* ===========================
+       ANIMATIONS
+    =========================== */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .stack-grid { grid-template-columns: repeat(3, 1fr); }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+      .wards-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero-grid, .features-grid, .report-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cat-grid, .steps-grid { grid-template-columns: 1fr; }
+      .results-grid, .wards-grid { grid-template-columns: repeat(2, 1fr); }
+      .stack-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 64px 0; }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">Makeni<span>Connect</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#report">Report Issue</a></li>
+        <li><a href="#results">Pilot Results</a></li>
+        <li><a href="#stack">Technology</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#report" class="btn btn-ghost" style="padding: 10px 20px; font-size: 0.85rem;">Report Issue</a>
+        <a href="#report" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-circles">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">🇸🇱 Makeni, Sierra Leone · Wards 34–37</div>
+          <h1 class="hero-title">
+            Empowering Makeni Residents to
+            <span class="accent">Fix Their City</span>
+          </h1>
+          <p class="hero-description">
+            Report urban infrastructure issues in under 60 seconds. Track real-time progress. 
+            Hold your city council accountable — in Krio, Temne, or English.
+          </p>
+          <div class="hero-cta">
+            <a href="#report" class="btn btn-amber" style="font-size: 1rem; padding: 16px 32px;">
+              📝 Report an Issue
+            </a>
+            <a href="#how-it-works" class="btn btn-white" style="font-size: 1rem; padding: 16px 32px;">
+              How It Works
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">312</div>
+              <div class="hero-stat-label">Reports Filed (Pilot)</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">68.6<span style="font-size: 1.2rem;">%</span></div>
+              <div class="hero-stat-label">Resolved Within SLA</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">4.1<span style="font-size: 1.2rem;">/5</span></div>
+              <div class="hero-stat-label">Resident Satisfaction</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="phone-mockup">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="phone-ui">
+                  <div class="phone-header">
+                    <span class="phone-logo">MakeniConnect</span>
+                    <span class="phone-avatar">👤</span>
+                  </div>
+                  <div class="phone-card">
+                    <div class="phone-card-row">
+                      <div>
+                        <div class="phone-card-label">Active Reports</div>
+                        <div class="phone-card-value">98</div>
+                        <div class="phone-card-sub">Ward 34–37 Today</div>
+                      </div>
+                      <div class="phone-card-badge">↑ 12 new</div>
+                    </div>
+                  </div>
+                  <div class="phone-section-title">Recent Issues</div>
+                  <div class="phone-issue">
+                    <div class="phone-issue-icon" style="background:#fef3e2;">🗑️</div>
+                    <div class="phone-issue-info">
+                      <div class="phone-issue-name">Waste Collection Skip</div>
+                      <div class="phone-issue-ward">Ward 36 · Teko</div>
+                    </div>
+                    <div class="phone-issue-status status-progress">In Progress</div>
+                  </div>
+                  <div class="phone-issue">
+                    <div class="phone-issue-icon" style="background:#e8f5ee;">🌊</div>
+                    <div class="phone-issue-info">
+                      <div class="phone-issue-name">Blocked Drainage</div>
+                      <div class="phone-issue-ward">Ward 34 · Kowa</div>
+                    </div>
+                    <div class="phone-issue-status status-resolved">Resolved</div>
+                  </div>
+                  <div class="phone-issue">
+                    <div class="phone-issue-icon" style="background:#fef3e2;">🗑️</div>
+                    <div class="phone-issue-info">
+                      <div class="phone-issue-name">Waste Overflow</div>
+                      <div class="phone-issue-ward">Ward 35 · Mabanta</div>
+                    </div>
+                    <div class="phone-issue-status status-open">Open</div>
+                  </div>
+                  <div class="phone-issue">
+                    <div class="phone-issue-icon" style="background:#e8f0fe;">🚰</div>
+                    <div class="phone-issue-info">
+                      <div class="phone-issue-name">Water Standpipe</div>
+                      <div class="phone-issue-ward">Ward 37 · Lumley</div>
+                    </div>
+                    <div class="phone-issue-status status-open">Open</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <div class="how-header fade-in">
+        <div class="tag">Simple Process</div>
+        <h2 class="section-title" style="margin-top: 14px;">Report in Under 60 Seconds</h2>
+        <p class="section-subtitle">Four simple steps from issue discovery to official acknowledgement. Works on any smartphone or via SMS.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card fade-in fade-in-delay-1">
+          <div class="step-number">01</div>
+          <span class="step-icon">📸</span>
+          <h3 class="step-title">Capture the Issue</h3>
+          <p class="step-desc">Take a photo of the problem directly from your phone camera. The app opens your rear camera automatically for faster capture.</p>
+        </div>
+        <div class="step-card fade-in fade-in-delay-2">
+          <div class="step-number">02</div>
+          <span class="step-icon">📍</span>
+          <h3 class="step-title">Confirm Location</h3>
+          <p class="step-desc">GPS auto-detects your ward and location. Manually select your ward from a dropdown if location access isn't available.</p>
+        </div>
+        <div class="step-card fade-in fade-in-delay-3">
+          <div class="step-number">03</div>
+          <span class="step-icon">📨</span>
+          <h3 class="step-title">Submit & Track</h3>
+          <p class="step-desc">Submit your report and receive a unique tracking number via SMS. The system auto-routes your report to the right municipal department.</p>
+        </div>
+        <div class="step-card fade-in fade-in-delay-4">
+          <div class="step-number">04</div>
+          <span class="step-icon">✅</span>
+          <h3 class="step-title">Get Resolution</h3>
+          <p class="step-desc">Community fixers are assigned to your issue. You receive SMS updates at each stage. Rate the resolution when the issue is closed.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px; padding: 24px; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border);" class="fade-in">
+        <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 12px;">
+          📱 No internet? Use SMS to file a report:
+        </p>
+        <code style="background: var(--ink); color: var(--amber-light); padding: 10px 20px; border-radius: 8px; font-size: 0.95rem; display: inline-block;">
+          REPORT [WARD_NUMBER] [W/D] [Description]
+        </code>
+        <p style="font-size: 0.8rem; color: var(--ink-faint); margin-top: 10px;">Example: REPORT 36 W Waste not collected for 10 days</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="features-grid">
+        <div>
+          <div class="tag fade-in">Platform Features</div>
+          <h2 class="section-title fade-in" style="margin-top: 14px; margin-bottom: 16px;">Built for Makeni,<br/>by Makeni</h2>
+          <p class="section-subtitle fade-in" style="margin-bottom: 36px;">
+            Every feature was shaped by real community feedback from Wards 34–37 residents and City Council staff.
+          </p>
+          <div class="features-list">
+            <div class="feature-item active fade-in">
+              <div class="feature-icon">🌐</div>
+              <div class="feature-text">
+                <h3>Bilingual Support</h3>
+                <p>Full interface in Krio and Temne, with English. Language preference is saved per device.</p>
+              </div>
+            </div>
+            <div class="feature-item fade-in fade-in-delay-1">
+              <div class="feature-icon">📶</div>
+              <div class="feature-text">
+                <h3>Offline-Capable PWA</h3>
+                <p>Reports are queued locally when offline via service workers. Syncs automatically when connectivity returns.</p>
+              </div>
+            </div>
+            <div class="feature-item fade-in fade-in-delay-2">
+              <div class="feature-icon">⏱️</div>
+              <div class="feature-text">
+                <h3>7-Day Public SLA</h3>
+                <p>Every report has a visible 7-day Service Level Agreement. Overdue issues are flagged automatically.</p>
+              </div>
+            </div>
+            <div class="feature-item fade-in fade-in-delay-3">
+              <div class="feature-icon">📊</div>
+              <div class="feature-text">
+                <h3>Open Analytics Dashboard</h3>
+                <p>Public heat maps showing issue clusters, resolution rates, and SLA compliance for complete transparency.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="features-visual">
+          <div class="dashboard-card fade-in">
+            <div class="dashboard-title">
+              SLA Compliance — Ward 34–37
+              <span class="dash-badge">Live</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric-card">
+                <div class="metric-value">68.6%</div>
+                <div class="metric-label">Within SLA</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-value">312</div>
+                <div class="metric-label">Total Reports</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-value" style="color: var(--amber-dark);">4.1</div>
+                <div class="metric-label">Avg. Rating</div>
+              </div>
+            </div>
+            <p style="font-size: 11px; color: var(--ink-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px;">Issue Breakdown by Ward</p>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label">Ward 36</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 41%;"></div></div>
+                <span class="bar-pct">41%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Ward 34</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 28%;"></div></div>
+                <span class="bar-pct">28%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Ward 35</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 19%; background: var(--amber);"></div></div>
+                <span class="bar-pct">19%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Ward 37</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 12%; background: var(--amber);"></div></div>
+                <span class="bar-pct">12%</span>
+              </div>
+            </div>
+            <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: center;">
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--green);"></div>
+              <span style="font-size: 11px; color: var(--ink-soft);">Ward 36 reallocated 1 waste truck after heat map analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ISSUE CATEGORIES ===================== -->
+  <section class="categories section" id="categories">
+    <div class="container">
+      <div class="cat-header">
+        <div>
+          <div class="tag" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.2);">Issue Types</div>
+          <h2 class="section-title fade-in" style="margin-top: 14px; color: #fff;">What Can You Report?</h2>
+        </div>
+        <p class="section-subtitle fade-in" style="color: rgba(255,255,255,0.6);">Pilot phase covers waste and drainage. Road and water outages coming in v2.0.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fade-in">
+          <span class="cat-icon">🗑️</span>
+          <h3 class="cat-title">Waste Collection Skip</h3>
+          <p class="cat-desc">Report when household waste collection has been missed for multiple days, causing overflow and health hazards.</p>
+          <div class="cat-count">Reports: <span>198</span> &nbsp;·&nbsp; Resolved: <span>142</span></div>
+        </div>
+        <div class="cat-card fade-in fade-in-delay-1">
+          <span class="cat-icon">🌊</span>
+          <h3 class="cat-title">Blocked Drainage</h3>
+          <p class="cat-desc">Report blocked gutters and drainage channels causing localised flooding, especially severe in rainy season.</p>
+          <div class="cat-count">Reports: <span>114</span> &nbsp;·&nbsp; Resolved: <span>89</span></div>
+        </div>
+        <div class="cat-card fade-in fade-in-delay-2">
+          <span class="cat-icon">🚧</span>
+          <h3 class="cat-title">Road Potholes</h3>
+          <p class="cat-desc">Coming in v2.0 — report deteriorating road surfaces and dangerous potholes across all 47 wards.</p>
+          <div class="cat-count" style="color: rgba(255,255,255,0.3);">Coming soon in v2.0</div>
+        </div>
+        <div class="cat-card fade-in fade-in-delay-3">
+          <span class="cat-icon">🚰</span>
+          <h3 class="cat-title">Water Outages</h3>
+          <p class="cat-desc">Coming in v2.0 — report intermittent water standpipe supply disruptions in your area.</p>
+          <div class="cat-count" style="color: rgba(255,255,255,0.3);">Coming soon in v2.0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REPORT WIZARD ===================== -->
+  <section class="report-section section" id="report">
+    <div class="container">
+      <div class="report-grid">
+        <div>
+          <div class="tag fade-in">File a Report</div>
+          <h2 class="section-title fade-in" style="margin-top: 14px; margin-bottom: 16px;">Report an Issue Now</h2>
+          <p class="section-subtitle fade-in" style="margin-bottom: 28px;">
+            Complete the 4-step wizard to report an issue in your ward. You'll receive a tracking number by SMS when submitted.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 14px;" class="fade-in">
+            <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--white); border-radius: 10px; border: 1px solid var(--border);">
+              <span style="font-size: 20px;">📱</span>
+              <div>
+                <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 3px;">Available on any device</p>
+                <p style="font-size: 0.8rem; color: var(--ink-soft);">Android 6+, any modern browser, or via SMS on KaiOS feature phones</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--white); border-radius: 10px; border: 1px solid var(--border);">
+              <span style="font-size: 20px;">🔒</span>
+              <div>
+                <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 3px;">Your data is safe</p>
+                <p style="font-size: 0.8rem; color: var(--ink-soft);">Public dashboards show only anonymised data. Your personal info is never shared.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--white); border-radius: 10px; border: 1px solid var(--border);">
+              <span style="font-size: 20px;">⏱️</span>
+              <div>
+                <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 3px;">7-Day SLA Guarantee</p>
+                <p style="font-size: 0.8rem; color: var(--ink-soft);">Every report has a publicly visible 7-day resolution target. Overdue issues are escalated.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="report-form-wrapper">
+            <!-- Wizard Steps -->
+            <div class="wizard-steps">
+              <div class="wizard-step active" id="ws1">
+                <div class="wizard-step-circle">1</div>
+                <span class="wizard-step-label">Category</span>
+              </div>
+              <div class="wizard-connector" id="wc1"></div>
+              <div class="wizard-step" id="ws2">
+                <div class="wizard-step-circle">2</div>
+                <span class="wizard-step-label">Photo</span>
+              </div>
+              <div class="wizard-connector" id="wc2"></div>
+              <div class="wizard-step" id="ws3">
+                <div class="wizard-step-circle">3</div>
+                <span class="wizard-step-label">Location</span>
+              </div>
+              <div class="wizard-connector" id="wc3"></div>
+              <div class="wizard-step" id="ws4">
+                <div class="wizard-step-circle">4</div>
+                <span class="wizard-step-label">Submit</span>
+              </div>
+            </div>
+
+            <!-- Step 1: Category -->
+            <div class="step-panel active" id="step1">
+              <h3 class="step-heading">Select Issue Category</h3>
+              <p class="step-subheading">What type of infrastructure problem are you reporting?</p>
+              <div class="cat-options">
+                <div class="cat-option selected" data-cat="waste" onclick="selectCategory(this)">
+                  <span class="icon">🗑️</span>
+                  <span class="name">Waste Collection Skip</span>
+                </div>
+                <div class="cat-option" data-cat="drainage" onclick="selectCategory(this)">
+                  <span class="icon">🌊</span>
+                  <span class="name">Blocked Drainage</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Brief Description (max 20 words)</label>
+                <textarea class="form-textarea" id="issueDescription" rows="3" placeholder="e.g. Waste not collected for 10 days, overflow near school gate..."></textarea>
+              </div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="goToStep(2)">Continue →</button>
+            </div>
+
+            <!-- Step 2: Photo -->
+            <div class="step-panel" id="step2">
+              <h3 class="step-heading">Add a Photo</h3>
+              <p class="step-subheading">A photo helps the maintenance crew understand the severity of the issue.</p>
+              <div class="upload-area" id="uploadArea" onclick="document.getElementById('photoInput').click()">
+                <span class="upload-icon" id="uploadIcon">📷</span>
+                <p id="uploadText"><span>Click to take a photo</span> or upload from gallery</p>
+                <p style="font-size: 0.78rem; color: var(--ink-faint); margin-top: 6px;">Max 5MB · JPG, PNG, HEIC</p>
+              </div>
+              <input type="file" id="photoInput" accept="image/*" capture="environment" style="display: none;" onchange="handlePhoto(this)" />
+              <div class="wizard-nav" style="margin-top: 20px;">
+                <button class="btn btn-ghost" onclick="goToStep(1)">← Back</button>
+                <button class="btn btn-primary" onclick="goToStep(3)">Continue →</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Location -->
+            <div class="step-panel" id="step3">
+              <h3 class="step-heading">Confirm Location</h3>
+              <p class="step-subheading">We've auto-detected your ward. Adjust if needed.</p>
+              <div class="location-display">
+                <div class="location-dot"></div>
+                <div class="location-text">
+                  <strong id="detectedLocation">Detecting location...</strong>
+                  <span id="detectedCoords">GPS active</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Select Your Ward</label>
+                <select class="form-select" id="wardSelect">
+                  <option value="34">Ward 34 — Kowa</option>
+                  <option value="35">Ward 35 — Mabanta</option>
+                  <option value="36" selected>Ward 36 — Teko</option>
+                  <option value="37">Ward 37 — Lumley</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number (for SMS updates)</label>
+                <input type="tel" class="form-input" id="phoneNumber" placeholder="+232 XX XXX XXXX" />
+              </div>
+              <div class="wizard-nav">
+                <button class="btn btn-ghost" onclick="goToStep(2)">← Back</button>
+                <button class="btn btn-primary" onclick="goToStep(4)">Review →</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Summary -->
+            <div class="step-panel" id="step4">
+              <h3 class="step-heading">Review & Submit</h3>
+              <p class="step-subheading">Please review your report before submitting.</p>
+              <table class="summary-table">
+                <tr><td>Issue Type</td><td id="summaryType">Waste Collection Skip</td></tr>
+                <tr><td>Description</td><td id="summaryDesc">—</td></tr>
+                <tr><td>Photo</td><td id="summaryPhoto">Not provided</td></tr>
+                <tr><td>Ward</td><td id="summaryWard">Ward 36 — Teko</td></tr>
+                <tr><td>Phone</td><td id="summaryPhone">—</td></tr>
+                <tr><td>Expected Resolution</td><td style="color: var(--green);" id="summaryDeadline">Within 7 days</td></tr>
+              </table>
+              <div class="wizard-nav">
+                <button class="btn btn-ghost" onclick="goToStep(3)">← Back</button>
+                <button class="btn btn-amber" onclick="submitReport()" style="flex: 2;">📨 Submit Report</button>
+              </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="step-panel" id="stepSuccess">
+              <div class="success-screen">
+                <span class="success-icon">🎉</span>
+                <h3 class="success-title">Report Submitted!</h3>
+                <p class="success-desc">Your issue has been logged and routed to the Makeni City Council Environment Department. You'll receive an SMS confirmation shortly.</p>
+                <div class="tracking-box">
+                  <div class="tracking-label">Your Tracking Number</div>
+                  <div class="tracking-number" id="trackingNum">MKC-2026-0313</div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="resetWizard()">Report Another Issue</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PILOT RESULTS ===================== -->
+  <section class="results section" id="results">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 52px;" class="fade-in">
+        <div class="tag">February 2026 Pilot</div>
+        <h2 class="section-title" style="margin-top: 14px;">Real Impact, Real Numbers</h2>
+        <p class="section-subtitle" style="margin: 12px auto 0;">Pilot deployed in Wards 34–37 over a 4-week monitoring period following a community orientation session in Krio.</p>
+      </div>
+      <div class="results-grid">
+        <div class="result-card fade-in">
+          <div class="result-value">312</div>
+          <div class="result-label">Total issue reports filed by 187 unique residents</div>
+        </div>
+        <div class="result-card highlight-amber fade-in fade-in-delay-1">
+          <div class="result-value">68.6<span class="result-unit">%</span></div>
+          <div class="result-label">Reports closed within 7-day SLA (target: 70%)</div>
+        </div>
+        <div class="result-card fade-in fade-in-delay-2">
+          <div class="result-value">4.1<span class="result-unit">/5</span></div>
+          <div class="result-label">Average resident satisfaction rating via SMS reply</div>
+        </div>
+        <div class="result-card fade-in fade-in-delay-3">
+          <div class="result-value">89</div>
+          <div class="result-label">Drainage reports cleared by 18 community fixers</div>
+        </div>
+      </div>
+      <h3 style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 24px;" class="fade-in">Performance by Ward</h3>
+      <div class="wards-grid">
+        <div class="ward-card fade-in">
+          <div class="ward-number">Ward 34</div>
+          <div class="ward-name">Kowa</div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>Reports</span><span>87</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 28%;"></div></div>
+          </div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>SLA Compliance</span><span>72%</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 72%; background: var(--green-light);"></div></div>
+          </div>
+        </div>
+        <div class="ward-card fade-in fade-in-delay-1">
+          <div class="ward-number">Ward 35</div>
+          <div class="ward-name">Mabanta</div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>Reports</span><span>59</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 19%;"></div></div>
+          </div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>SLA Compliance</span><span>67%</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 67%; background: var(--amber);"></div></div>
+          </div>
+        </div>
+        <div class="ward-card fade-in fade-in-delay-2" style="border-top-color: var(--amber-dark);">
+          <div class="ward-number" style="color: var(--amber-dark);">Ward 36</div>
+          <div class="ward-name">Teko ⚡ Highest volume</div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>Reports</span><span>128</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 41%; background: var(--amber);"></div></div>
+          </div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>SLA Compliance</span><span>65%</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 65%; background: var(--amber);"></div></div>
+          </div>
+        </div>
+        <div class="ward-card fade-in fade-in-delay-3">
+          <div class="ward-number">Ward 37</div>
+          <div class="ward-name">Lumley</div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>Reports</span><span>38</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 12%;"></div></div>
+          </div>
+          <div class="ward-progress">
+            <div class="ward-progress-label"><span>SLA Compliance</span><span>71%</span></div>
+            <div class="ward-bar"><div class="ward-bar-fill" style="width: 71%; background: var(--green-light);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TECH STACK ===================== -->
+  <section class="stack section" id="stack">
+    <div class="container">
+      <div style="text-align: center;" class="fade-in">
+        <div class="tag">Open Source</div>
+        <h2 class="section-title" style="margin-top: 14px;">Built with Modern Tech</h2>
+        <p class="section-subtitle" style="margin: 12px auto 0;">Entirely open-source stack. Total development cost: USD 9,800. MIT licensed for community continuity.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card fade-in">
+          <span class="stack-icon">⚛️</span>
+          <div class="stack-name">React 18</div>
+          <div class="stack-role">PWA Front-end</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-1">
+          <span class="stack-icon">🟢</span>
+          <div class="stack-name">Node.js 20</div>
+          <div class="stack-role">API Server</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-2">
+          <span class="stack-icon">🐘</span>
+          <div class="stack-name">PostgreSQL 16</div>
+          <div class="stack-role">Database + PostGIS</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-3">
+          <span class="stack-icon">🗺️</span>
+          <div class="stack-name">MapLibre GL</div>
+          <div class="stack-role">Interactive Maps</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-4">
+          <span class="stack-icon">📱</span>
+          <div class="stack-name">Twilio SMS</div>
+          <div class="stack-role">SMS Gateway</div>
+        </div>
+        <div class="stack-card fade-in">
+          <span class="stack-icon">🔐</span>
+          <div class="stack-name">JWT + Bcrypt</div>
+          <div class="stack-role">Auth & Security</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-1">
+          <span class="stack-icon">☁️</span>
+          <div class="stack-name">Cloudflare CDN</div>
+          <div class="stack-role">Edge Delivery</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-2">
+          <span class="stack-icon">🔧</span>
+          <div class="stack-name">Workbox</div>
+          <div class="stack-role">Service Workers</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-3">
+          <span class="stack-icon">🐙</span>
+          <div class="stack-name">GitHub Actions</div>
+          <div class="stack-role">CI/CD Pipeline</div>
+        </div>
+        <div class="stack-card fade-in fade-in-delay-4">
+          <span class="stack-icon">🎨</span>
+          <div class="stack-name">Figma</div>
+          <div class="stack-role">UI/UX Design</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-section">
+    <div class="container" style="position: relative; z-index: 1;">
+      <h2 class="cta-title">Ready to Make Makeni Better?</h2>
+      <p class="cta-desc">Join 187 residents already using Makeni Connect to hold the City Council accountable and get infrastructure fixed faster.</p>
+      <div class="cta-btns">
+        <a href="#report" class="btn btn-amber" style="font-size: 1rem; padding: 16px 36px;">📝 Report an Issue Now</a>
+        <a href="#results" class="btn btn-white" style="font-size: 1rem; padding: 16px 36px;">📊 View Public Dashboard</a>
+      </div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en', this)">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLang('krio', this)">🇸🇱 Krio</button>
+        <button class="lang-btn" onclick="setLang('temne', this)">🌿 Temne</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="nav-logo-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text" style="color: #fff;">Makeni<span>Connect</span></span>
+          </div>
+          <p>A mobile-first civic engagement platform empowering Makeni residents to report, track, and resolve urban infrastructure issues.</p>
+          <div style="font-size: 0.8rem;">Built by <strong style="color: #fff;">University of Makeni</strong> Computer Science Students · CS303 Project</div>
+        </div>
+        <div>
+          <div class="footer-links-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="#report">Report an Issue</a></li>
+            <li><a href="#results">Public Dashboard</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#stack">Technology</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-links-title">Wards</div>
+          <ul class="footer-links">
+            <li><a href="#">Ward 34 — Kowa</a></li>
+            <li><a href="#">Ward 35 — Mabanta</a></li>
+            <li><a href="#">Ward 36 — Teko</a></li>
+            <li><a href="#">Ward 37 — Lumley</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-links-title">Links</div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/unimak-cs/makeni-connect" target="_blank">GitHub Repository</a></li>
+            <li><a href="#">Makeni City Council</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">SMS Instructions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Makeni Connect · University of Makeni, Department of Computer Science · MIT Licence</p>
+        <div class="footer-badge">
+          <div class="dot"></div>
+          System Operational · Wards 34–37 Active
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toastMsg">Report submitted successfully!</span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ---- Navbar scroll ----
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ---- Intersection Observer for fade-in ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ---- Wizard State ----
+    let currentStep = 1;
+    let selectedCategory = 'waste';
+
+    function selectCategory(el) {
+      document.querySelectorAll('.cat-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedCategory = el.dataset.cat;
+    }
+
+    function goToStep(step) {
+      if (step === 2) {
+        const desc = document.getElementById('issueDescription').value.trim();
+        if (!desc) { showToast('⚠️ Please add a brief description.', '#d4881a'); return; }
+      }
+      if (step === 4) {
+        const ward = document.getElementById('wardSelect').value;
+        const wardNames = { '34': 'Ward 34 — Kowa', '35': 'Ward 35 — Mabanta', '36': 'Ward 36 — Teko', '37': 'Ward 37 — Lumley' };
+        const catLabel = selectedCategory === 'waste' ? 'Waste Collection Skip' : 'Blocked Drainage';
+        const desc = document.getElementById('issueDescription').value.trim();
+        const phone = document.getElementById('phoneNumber').value.trim() || 'Not provided';
+        const hasPhoto = document.getElementById('photoInput').files.length > 0;
+        const today = new Date();
+        const deadline = new Date(today.setDate(today.getDate() + 7));
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('summaryType').textContent = catLabel;
+        document.getElementById('summaryDesc').textContent = desc;
+        document.getElementById('summaryPhoto').textContent = hasPhoto ? '✅ Photo attached' : 'No photo';
+        document.getElementById('summaryWard').textContent = wardNames[ward];
+        document.getElementById('summaryPhone').textContent = phone;
+        document.getElementById('summaryDeadline').textContent = deadline.toLocaleDateString('en-GB', options);
+      }
+      document.getElementById('step' + currentStep).classList.remove('active');
+      setWizardStepState(currentStep, 'done');
+      currentStep = step;
+      document.getElementById('step' + step).classList.add('active');
+      setWizardStepState(step, 'active');
+    }
+
+    function setWizardStepState(stepNum, state) {
+      const el = document.getElementById('ws' + stepNum);
+      if (!el) return;
+      el.classList.remove('active', 'done');
+      if (state) el.classList.add(state);
+      const conn = document.getElementById('wc' + stepNum);
+      if (conn && state === 'done') conn.classList.add('done');
+    }
+
+    function submitReport() {
+      document.getElementById('step4').classList.remove('active');
+      document.getElementById('stepSuccess').classList.add('active');
+      const num = 'MKC-2026-' + String(Math.floor(Math.random() * 900) + 100).padStart(4, '0');
+      document.getElementById('trackingNum').textContent = num;
+      showToast('✅ Report submitted! Tracking: ' + num);
+      setWizardStepState(4, 'done');
+    }
+
+    function resetWizard() {
+      document.getElementById('stepSuccess').classList.remove('active');
+      document.getElementById('issueDescription').value = '';
+      document.getElementById('phoneNumber').value = '';
+      document.getElementById('photoInput').value = '';
+      document.getElementById('uploadIcon').textContent = '📷';
+      document.getElementById('uploadText').innerHTML = '<span>Click to take a photo</span> or upload from gallery';
+      ['wc1','wc2','wc3'].forEach(id => document.getElementById(id).classList.remove('done'));
+      ['ws1','ws2','ws3','ws4'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('active','done');
+      });
+      currentStep = 1;
+      document.getElementById('step1').classList.add('active');
+      document.getElementById('ws1').classList.add('active');
+    }
+
+    function handlePhoto(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) { showToast('⚠️ Photo must be under 5MB', '#d4881a'); return; }
+        document.getElementById('uploadIcon').textContent = '✅';
+        document.getElementById('uploadText').innerHTML = '<span>' + file.name + '</span> ready to upload';
+      }
+    }
+
+    // Simulate GPS detection on step 3 click
+    document.getElementById('ws3') && (() => {})();
+    setTimeout(() => {
+      document.getElementById('detectedLocation').textContent = 'Teko, Ward 36';
+      document.getElementById('detectedCoords').textContent = '8.8833° N, 12.0459° W';
+    }, 800);
+
+    // ---- Toast ----
+    function showToast(msg, bg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      if (bg) toast.style.background = bg;
+      else toast.style.background = '';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // ---- Language toggle (demo) ----
+    const langPhrases = {
+      en: { cta: "Ready to Make Makeni Better?", hero: "Empowering Makeni Residents to" },
+      krio: { cta: "Yu Redi fɔ Mek Makeni Bɛtɛ?", hero: "Wi De Gi Makeni Pɔl Paoa fɔ" },
+      temne: { cta: "Mɔ-Makeni Anɔ Abɔrɔ?", hero: "Ka-Makeni Ka-rɔfɔ ŋa" }
+    };
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showToast('🌐 Language: ' + btn.textContent.trim());
+    }
+
+    // ---- Animated counters ----
+    function animateCounter(el, target, suffix = '') {
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = (Number.isInteger(target) ? Math.floor(current) : current.toFixed(1)) + suffix;
+      }, 20);
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const card = e.target;
+          const val = card.querySelector('.result-value, .hero-stat-value');
+          if (val && !card.dataset.counted) {
+            card.dataset.counted = 'true';
+            const text = val.textContent;
+            const num = parseFloat(text);
+            if (!isNaN(num)) animateCounter(val, num);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.result-card, .hero-stat-value').forEach(el => counterObserver.observe(el));
+  </script>
+</body>
+</html>
